@@ -81,6 +81,9 @@ example {a: Type u} (v : Vec a) : v.length ≤ Usize.max := by
 @[rust_fun "alloc::vec::{alloc::vec::Vec<@T>}::new" -canFail -lift]
 abbrev Vec.new (α : Type u): Vec α := (.from [] (by simp))
 
+@[rust_fun "alloc::vec::{alloc::vec::Vec<@T>}::new_in" -canFail -lift]
+abbrev Vec.new_in (α : Type u) {A : Type v} (_ : A) : Vec α := Vec.new α
+
 instance (α : Type u) : Inhabited (Vec α) := by
   constructor
   apply Vec.new
@@ -419,6 +422,10 @@ theorem alloc.vec.from_elem_global_spec {T : Type _} (cloneInst : core.clone.Clo
 
 @[expose, rust_fun "alloc::vec::{alloc::vec::Vec<@T>}::with_capacity" -canFail -lift]
 def alloc.vec.Vec.with_capacity (T : Type _) (_ : Usize) : alloc.vec.Vec T := Vec.new T
+
+@[rust_fun "alloc::vec::{alloc::vec::Vec<@T>}::with_capacity_in" -canFail -lift]
+abbrev alloc.vec.Vec.with_capacity_in (T : Type u) {A : Type v} (n : Usize) (_ : A) :
+    alloc.vec.Vec T := alloc.vec.Vec.with_capacity T n
 
 @[expose, rust_fun "alloc::vec::{alloc::vec::Vec<@T>}::extend_from_slice" (keepParams := [true, false])]
 def alloc.vec.Vec.extend_from_slice {T : Type _} (cloneInst : core.clone.Clone T)

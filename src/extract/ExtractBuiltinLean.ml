@@ -275,15 +275,21 @@ let lean_builtin_funs =
     (* file: "Aeneas/Std/Alloc/Vec.lean", line: 81 *)
     mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::new" "alloc.vec.Vec.new"
       ~can_fail:false ~lift:false;
+    (* file: "Aeneas/Std/Alloc/Vec.lean", line: 84 *)
+    mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::new_in" "alloc.vec.Vec.new_in"
+      ~can_fail:false ~lift:false;
     (* file: "Aeneas/Std/Alloc/Vec.lean", line: 166 *)
     mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::push" "alloc.vec.Vec.push"
       ~keep_params:(Some [ true; false ]);
     (* file: "Aeneas/Std/Alloc/Vec.lean", line: 456 *)
     mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::resize" "alloc.vec.Vec.resize"
       ~keep_params:(Some [ true; false ]);
-    (* file: "Aeneas/Std/Alloc/Vec.lean", line: 420 *)
+    (* file: "Aeneas/Std/Alloc/Vec.lean", line: 423 *)
     mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::with_capacity"
       "alloc.vec.Vec.with_capacity" ~can_fail:false ~lift:false;
+    (* file: "Aeneas/Std/Alloc/Vec.lean", line: 426 *)
+    mk_fun "alloc::vec::{alloc::vec::Vec<@T>}::with_capacity_in"
+      "alloc.vec.Vec.with_capacity_in" ~can_fail:false ~lift:false;
     (* file: "Aeneas/Std/Alloc/Vec.lean", line: 614 *)
     mk_fun "alloc::vec::{core::clone::Clone<alloc::vec::Vec<@T>>}::clone"
       "alloc.vec.CloneVec.clone"
